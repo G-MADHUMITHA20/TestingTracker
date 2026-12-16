@@ -234,9 +234,9 @@ def get_eligible_testers(
             & (UserProjectMapping.project_id == project.project_id),
         )
         .filter(
-            User.role == "tester",
+            func.lower(func.trim(User.role)) == "tester",
             or_(
-                project.project_lead == User.user_id,
+                User.user_id == project.project_lead,
                 UserProjectMapping.project_id == project.project_id,
             ),
         )
@@ -298,7 +298,7 @@ def assign_tester(
         )
 
     tester = db.query(User).filter(User.user_id == assignment.tester_id).first()
-    if not tester or tester.role != "tester":
+    if not tester or (tester.role or "").strip().lower() != "tester":
         raise HTTPException(status_code=400, detail="Selected user is not a valid tester")
 
     project = _resolve_request_project(db, req)

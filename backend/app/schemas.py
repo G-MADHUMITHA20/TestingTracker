@@ -87,11 +87,16 @@ class AssignmentHistoryResponse(BaseModel):
     reason: str | None = None
     assigned_at: datetime
 
+class ProjectMembersUpdate(BaseModel):
+    member_ids: list[int]
+
+
 class ProjectResponse(BaseModel):
     project_id:int
     project_name:str
     project_lead:int
     project_lead_name: str | None = None
+    member_ids: list[int] = []
 
     class Config:
         from_attributes=True
