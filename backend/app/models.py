@@ -22,6 +22,26 @@ class TestingRequest(Base):
     created_by = Column(Integer, ForeignKey("users.user_id"),nullable=False)
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(UTC))
 
+    assigned_tester_id = Column(Integer, ForeignKey("users.user_id"), nullable=True)
+    assigned_at = Column(DateTime(timezone=True), nullable=True)
+    testing_results = Column(String, nullable=True)
+
+
+class TestingAssignmentHistory(Base):
+    __tablename__ = "testing_assignment_history"
+
+    history_id = Column(Integer, primary_key=True, index=True)
+    request_id = Column(
+        Integer,
+        ForeignKey("testing_requests.request_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    previous_tester_id = Column(Integer, ForeignKey("users.user_id"), nullable=True)
+    new_tester_id = Column(Integer, ForeignKey("users.user_id"), nullable=False)
+    assigned_by = Column(Integer, ForeignKey("users.user_id"), nullable=False)
+    reason = Column(String, nullable=True)
+    assigned_at = Column(DateTime(timezone=True), default=lambda: datetime.now(UTC))
+
 class User(Base):
     __tablename__ = "users"
 
