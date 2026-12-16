@@ -1,0 +1,21 @@
+# Environment variables & secrets
+.env
+*.env
+!.env.example
+
+# Dependencies
+node_modules/
+venv/
+backend/venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Build outputs
+dist/
+build/
+
+# Backups and OS files
+*.backup
+.DS_Store
